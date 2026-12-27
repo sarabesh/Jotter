@@ -62,7 +62,7 @@ cosign verify ghcr.io/sarabesh/jotter:<version> \
 ```
 
 ## Coding agent (dude)
-[`.github/workflows/agent.yml`](.github/workflows/agent.yml) runs when an issue gets a label. If the label is `agent:run` and the repo owner added it, it calls [dude](https://github.com/sarabesh/Dude)'s reusable workflow `agent-solve.yml`, which turns the issue into a task, writes the code and opens a PR here for `pr-gates` and review. The run shows up in this repo's Actions tab. It passes three of this repo's secrets: `ANTHROPIC_API_KEY`, `DOODBOT_APP_ID` and `DOODBOT_PRIVATE_KEY` (the cda-bot GitHub App). How the jobs work: Dude's README.
+[`.github/workflows/agent.yml`](.github/workflows/agent.yml) runs when an issue gets a label. If the label is `agent:run` and the repo owner added it, it calls [dude](https://github.com/sarabesh/Dude)'s reusable workflow `agent-solve.yml`, which turns the issue into a task, writes the code and opens a PR here for `pr-gates` and review. The run shows up in this repo's Actions tab. It passes these of this repo's secrets: `ANTHROPIC_API_KEY`, `DOODBOT_APP_ID` and `DOODBOT_PRIVATE_KEY` (the cda-bot GitHub App), and optionally `LANGSMITH_API_KEY` (traces in LangSmith). How the jobs work: Dude's README.
 
 ## Docker
 ```bash
