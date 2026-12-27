@@ -1,0 +1,24 @@
+name: agent
+
+on:
+  issues:
+    types: [labeled]
+
+concurrency:
+  group: agent-issue-${{ github.event.issue.number }}-${{ github.event.label.name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  solve:
+    if: github.event.label.name == 'agent:run'
+    uses: sarabesh/Dude/.github/workflows/agent-solve.yml@main
+    permissions:
+      contents: read
+      issues: write
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DOODBOT_APP_ID: ${{ secrets.DOODBOT_APP_ID }}
+      DOODBOT_PRIVATE_KEY: ${{ secrets.DOODBOT_PRIVATE_KEY }}
