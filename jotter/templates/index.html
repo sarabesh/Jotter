@@ -8,7 +8,7 @@
       {% for i in ideas %}
         <li>
           <a class="card" href="/ideas/{{ i.id }}">
-            <span class="card-date">{{ i.created_at | nice_date }}</span>
+            <span class="card-date"><time datetime="{{ i.created_at }}" title="{{ i.created_at | nice_date }}">{{ i.created_at | relative_date }}</time></span>
             <span class="card-title">{{ i.title }}</span>
             {% if i.body %}<span class="card-excerpt">{{ i.body | truncate(160) }}</span>{% endif %}
             {% if i.tags %}
