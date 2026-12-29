@@ -1,7 +1,7 @@
 """Browser UI: server-rendered HTML pages on top of the same IdeaStore."""
 
 from collections.abc import Mapping
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -20,6 +20,23 @@ def nice_date(iso: str) -> str:
     return datetime.fromisoformat(iso).strftime("%b %d, %Y").replace(" 0", " ")
 
 
+def relative_date(iso: str, now: datetime) -> str:
+    """How long ago an ISO timestamp was, relative to `now`; older than 30 days -> nice_date."""
+    seconds = int((now - datetime.fromisoformat(iso)).total_seconds())
+    if seconds < 60:
+        return "just now"
+    minutes = seconds // 60
+    if minutes < 60:
+        return f"{minutes} minute{'s' if minutes != 1 else ''} ago"
+    hours = seconds // 3600
+    if hours < 24:
+        return f"{hours} hour{'s' if hours != 1 else ''} ago"
+    days = seconds // 86400
+    if days < 30:
+        return f"{days} day{'s' if days != 1 else ''} ago"
+    return nice_date(iso)
+
+
 def parse_tags(raw: str) -> list[str]:
     """'Work, app ,,WORK, fun' -> ['work', 'app', 'fun']: trimmed, lowercase, no duplicates."""
     tags = (t.strip().lower() for t in raw.split(","))
@@ -29,6 +46,7 @@ def parse_tags(raw: str) -> list[str]:
 def build_web_router(store: IdeaStore) -> APIRouter:
     templates = Jinja2Templates(directory=TEMPLATES_DIR)
     templates.env.filters["nice_date"] = nice_date
+    templates.env.filters["relative_date"] = lambda iso: relative_date(iso, datetime.now(UTC))
     router = APIRouter(include_in_schema=False)
 
     def get_or_404(idea_id: int) -> dict[str, object]:
